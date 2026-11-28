@@ -1,0 +1,14 @@
+body{
+    margin: 0;
+    min-height: 96vh;
+    background-color: #3b3c3f;
+    background-image: url('Céu\ Noturno\ de\ Tempestade\ Dramática.png');
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+header{
+    background-color: #1e2230;
+    display: flex;
+    justify-content: center;
+}
