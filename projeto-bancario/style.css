@@ -1,0 +1,283 @@
+body{
+    height: 95vh;
+    background-image: url("imgs/Dramatic\ Layered\ Midnight\ Clouds.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+}
+/* SIDEBAR */
+aside {
+    position: fixed;
+    top: 15px;
+    left: 10px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    width: 65px;
+    height: calc(100vh - 40px);
+
+    padding: 10px;
+    box-sizing: border-box;
+
+    background-color: #071f4b;
+    border: 2px solid black;
+    border-radius: 8px;
+    box-shadow: 2px 2px 8px #00000081;
+
+    overflow: hidden;
+    transition: width 0.3s ease;
+    z-index: 10;
+}
+
+/* EXPANSÃO */
+aside:hover {
+    width: 230px;
+}
+
+/* BOTÕES DO MENU */
+#btns-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* BOTÕES */
+#btns-menu button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+    min-width: 200px;
+    height: 45px;
+
+    padding: 0 10px;
+
+    background-color: #0795c9;
+    border: 2px solid black;
+    border-radius: 10px;
+    box-shadow: 2px 2px 8px #00000050;
+
+    color: white;
+    cursor: pointer;
+}
+
+/* ÍCONES */
+#btns-menu img,
+#caixaUsuario img {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* NOMES */
+#btns-menu span,
+#caixaUsuario span {
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+aside:hover #btns-menu span,
+aside:hover #caixaUsuario span {
+    opacity: 1;
+}
+
+/* PERFIL */
+#containerUser {
+    display: flex;
+}
+
+#caixaUsuario {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+    min-width: 200px;
+    padding: 10px;
+
+    background-color: #0157f6;
+    border: 1px solid black;
+    border-radius: 5px;
+    box-shadow: 2px 2px 8px #00000050;
+
+    color: white;
+    overflow: hidden;
+}
+
+/* SIDEBAR FECHADA */
+aside:not(:hover) #btns-menu button {
+    width: 41px;
+    min-width: 41px;
+    height: 41px;
+    padding: 0;
+    justify-content: center;
+}
+
+aside:not(:hover) #btns-menu span {
+    display: none;
+}
+
+/* PERFIL COM SIDEBAR FECHADA */
+aside:not(:hover) #caixaUsuario {
+    width: 41px;
+    min-width: 41px;
+    height: 41px;
+    padding: 0;
+    justify-content: center;
+}
+
+aside:not(:hover) #caixaUsuario span {
+    display: none;
+}
+#isaldo {
+    background-color: #071f4b;
+    border: 2px solid black;
+    border-radius: 10px;
+    box-shadow: 2px 2px 8px #00000081;
+
+    width: 300px;
+    padding: 20px;
+    margin-left: 0px;
+    margin-top: 30px;
+
+    color: white;
+}
+
+#isaldo h2 {
+    font-size: 18px;
+}
+
+#valorSaldo {
+    color: #0795c9;
+    font-size: 30px;
+    font-weight: bold;
+}
+/* CONTEÚDO PRINCIPAL */
+main {
+    margin-left: 90px;
+}
+
+/* SAUDAÇÃO */
+header h1 {
+    color: white;
+    margin-left: 10px;
+    text-shadow: 2px 2px 8px #00000079;
+}
+header > h1 > span#nomeUser{
+    color: #0795c9;
+}
+/* CARDS DE RECEITAS E DESPESAS */
+#resumo {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.cardResumo {
+    width: 220px;
+    padding: 20px;
+
+    border: 2px solid black;
+    border-radius: 10px;
+    box-shadow: 2px 2px 8px #00000081;
+
+    color: white;
+}
+
+.cardResumo h2 {
+    font-size: 18px;
+}
+
+.cardResumo p {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* RECEITAS */
+#receitas {
+    background-color: #071f4b;
+}
+
+#receitas p {
+    color: #0795c9;
+}
+
+/* DESPESAS */
+#despesas {
+    background-color: #451b2a;
+}
+
+#despesas p {
+    color: #f87171;
+}
+/* INFORMAÇÕES */
+#informacoes {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.cardInfo {
+    width: 220px;
+    padding: 20px;
+
+    background-color: #071f4b;
+    border: 2px solid black;
+    border-radius: 10px;
+    box-shadow: 2px 2px 8px #00000081;
+
+    color: white;
+}
+
+.cardInfo h2 {
+    font-size: 18px;
+}
+
+.cardInfo p {
+    color: #0795c9;
+}
+/* PAINEL SUPERIOR */
+#painelTopo {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+/* INFORMAÇÕES */
+#informacoes {
+    margin-top: 30px;
+}
+.cardResumo:hover,
+.cardInfo:hover,
+#isaldo:hover {
+    transform: translateY(-4px);
+}
+.cardResumo,
+.cardInfo,
+#isaldo {
+    transition: transform 0.2s ease;
+}
+#ocultarSaldo {
+    width: 40px;
+    height: 35px;
+    padding: 5px;
+}
+
+#ocultarSaldo img {
+    width: 20px;
+    height: 20px;
+}
+#ocultarSaldo {
+    background-color: #0157f6;
+    border: 1px solid #0795c9;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#ocultarSaldo:hover {
+    background-color: #0795c9;
+}

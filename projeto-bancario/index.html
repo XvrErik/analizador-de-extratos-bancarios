@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyBank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside id="sidebar">
+        <div id="btns-menu">
+
+            <button id="home">
+                <img src="icons/house.svg" alt="">
+                <span>Início</span>
+            </button>
+
+            <button id="f2">
+                <img src="icons/chart-no-axes-column-increasing.svg" alt="">
+                <span>Relatórios</span>
+            </button>
+
+            <button id="f3">
+                <img src="icons/wallet.svg" alt="">
+                <span>Contas</span>
+            </button>
+
+            <button id="f4">
+                <img src="icons/arrow-left-right.svg" alt="">
+                <span>Movimentações</span>
+            </button>
+
+            <button id="f5">
+                <img src="icons/settings.svg" alt="">
+                <span>Configurações</span>
+            </button>
+
+        </div>
+
+        <div id="containerUser">
+            <div id="caixaUsuario">
+                <img src="icons/user-round.svg" alt="">
+                <span>Meu perfil</span>
+            </div>
+        </div>
+    </aside>
+
+
+    <main>
+        <header>
+            <h1>
+                <span id="saudacao">Boa noite,</span>
+                <span id="nomeUser">Usuário</span>!
+            </h1>
+        </header>
+>
+
+<section id="painelTopo">
+
+    <section id="isaldo">
+    <h2>Seu saldo</h2>
+
+    <p id="valorSaldo">R$ 200,00</p>
+
+    <button id="ocultarSaldo">
+        <img src="icons/eye.svg" alt="">
+    </button>
+    <script src="scripts/ocultar.js"></script>
+</section>
+
+    <section id="informacoes">
+
+        <div class="cardInfo">
+            <h2>Movimentações recentes</h2>
+            <p>Nenhuma movimentação</p>
+        </div>
+
+        <div class="cardInfo">
+            <h2>Contas cadastradas</h2>
+            <p>0 contas</p>
+        </div>
+
+    </section>
+
+</section>
+<section id="resumo">
+
+    <div class="cardResumo" id="receitas">
+        <img src="icons/trending-up.svg" alt="">
+        <h2>Receitas</h2>
+        <p>R$ 0,00</p>
+    </div>
+
+    <div class="cardResumo" id="despesas">
+        <img src="icons/trending-down.svg" alt="">
+        <h2>Despesas</h2>
+        <p>R$ 0,00</p>
+    </div>
+
+</section>
+    </main>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
