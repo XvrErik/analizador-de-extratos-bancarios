@@ -1,5 +1,5 @@
 body{
-    height: 95vh;
+    height: 100vh;
     background-image: url("imgs/Dramatic\ Layered\ Midnight\ Clouds.png");
     background-repeat: no-repeat;
     background-position: center center;
@@ -280,4 +280,232 @@ header > h1 > span#nomeUser{
 
 #ocultarSaldo:hover {
     background-color: #0795c9;
+}
+/* RELATÓRIOS FINANCEIROS */
+
+#relatorios {
+    margin-top: 35px;
+    margin-bottom: 40px;
+    color: white;
+}
+
+.tituloRelatorios h2 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.tituloRelatorios p {
+    color: #c1d4e8;
+    margin-top: 0;
+}
+
+/* CARDS DOS RELATÓRIOS */
+
+#cardsRelatorios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.cardRelatorio {
+    min-width: 0;
+    padding: 22px;
+
+    background-color: #071f4b;
+    border: 2px solid black;
+    border-radius: 10px;
+    box-shadow: 2px 2px 8px #00000081;
+
+    transition: transform 0.2s ease;
+}
+
+.cardRelatorio:hover,
+#cardTopDespesas:hover {
+    transform: translateY(-4px);
+}
+
+.cabecalhoRelatorio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #c1d4e8;
+    font-size: 16px;
+}
+
+.cabecalhoRelatorio img {
+    width: 23px;
+    height: 23px;
+}
+
+.cardRelatorio h3 {
+    font-size: 28px;
+    margin: 20px 0 8px;
+    color: #0795c9;
+}
+
+.cardRelatorio p {
+    color: #c1d4e8;
+    margin-bottom: 0;
+}
+
+/* FILTRO DE MÊS */
+
+.filtroMes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.filtroMes label {
+    font-size: 14px;
+    color: #c1d4e8;
+}
+
+#filtroMes {
+    max-width: 150px;
+    padding: 8px;
+
+    background-color: #102e5c;
+    border: 1px solid #0795c9;
+    border-radius: 6px;
+
+    color: white;
+    cursor: pointer;
+}
+
+/* TOP 10 DESPESAS */
+
+#cardTopDespesas {
+    margin-top: 20px;
+    padding: 22px;
+
+    background-color: #071f4b;
+    border: 2px solid black;
+    border-radius: 10px;
+    box-shadow: 2px 2px 8px #00000081;
+
+    transition: transform 0.2s ease;
+}
+
+.topDespesasCabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.topDespesasCabecalho h2 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.topDespesasCabecalho p {
+    color: #c1d4e8;
+    font-size: 14px;
+}
+
+.etiquetaTop10 {
+    padding: 7px 12px;
+
+    background-color: #0157f6;
+    border: 1px solid #0795c9;
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* LISTA DE DESPESAS */
+
+#listaDespesas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 0;
+    margin-top: 25px;
+    list-style: none;
+}
+
+.despesaItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 13px;
+
+    background-color: #102e5c;
+    border: 1px solid #183d70;
+    border-radius: 8px;
+}
+
+.despesaNome {
+    color: white;
+    font-weight: 500;
+}
+
+.despesaValor {
+    color: #f87171;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.despesaBarra {
+    height: 6px;
+    margin-top: 8px;
+
+    background-color: #29466c;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.despesaBarra span {
+    display: block;
+    height: 100%;
+
+    background-color: #0795c9;
+    border-radius: 10px;
+}
+
+#mensagemDespesas {
+    color: #a9bfd8;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 750px) {
+
+    #cardsRelatorios {
+        grid-template-columns: 1fr;
+    }
+
+    #relatorios {
+        margin-top: 25px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .topDespesasCabecalho {
+        align-items: flex-start;
+    }
+
+    .cardRelatorio,
+    #cardTopDespesas {
+        padding: 15px;
+    }
+
+    .filtroMes {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
 }
