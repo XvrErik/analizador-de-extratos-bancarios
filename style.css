@@ -516,3 +516,32 @@ header > h1 > span#nomeUser{
     }
 
 }
+/* RESULTADO POSITIVO */
+.resultado-positivo {
+    border-color: #22c55e;
+    background-color: #102f35;
+}
+
+.resultado-positivo h3 {
+    color: #4ade80;
+}
+
+/* RESULTADO NEGATIVO */
+.resultado-negativo {
+    border-color: #ef4444;
+    background-color: #451b2a;
+}
+
+.resultado-negativo h3 {
+    color: #f87171;
+}
+
+/* RESULTADO NEUTRO */
+.resultado-neutro {
+    border-color: #64748b;
+    background-color: #26364a;
+}
+
+.resultado-neutro h3 {
+    color: #cbd5e1;
+}
