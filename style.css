@@ -146,12 +146,11 @@ aside:not(:hover) #caixaUsuario span {
     border-radius: 10px;
     box-shadow: 2px 2px 8px #00000081;
 
-    width: 300px;
-    padding: 20px;
-    margin-left: 0px;
-    margin-top: 30px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 
-    color: white;
 }
 
 #isaldo h2 {
@@ -544,4 +543,157 @@ header > h1 > span#nomeUser{
 
 .resultado-neutro h3 {
     color: #cbd5e1;
+}
+/* RESPONSIVIDADE */
+@media (max-width: 750px) {
+
+    #painelTopo {
+        flex-direction: column;
+    }
+
+    #resumo {
+        flex-direction: column;
+    }
+
+    #cardsRelatorios {
+        grid-template-columns: 1fr;
+    }
+
+}
+@media (max-width: 750px) {
+    main {
+        margin-left: 75px;
+        margin-right: 10px;
+    }
+
+    #painelTopo {
+        align-items: stretch;
+    }
+}
+/* MENU INFERIOR - MOBILE */
+@media (max-width: 750px) {
+
+    aside {
+        top: auto;
+        bottom: 10px;
+        left: 10px;
+
+        width: calc(100% - 20px);
+        height: 65px;
+
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 8px;
+    }
+
+    #btns-menu {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+    }
+
+    #btns-menu button {
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
+
+        justify-content: center;
+        padding: 0;
+        gap: 0;
+    }
+
+    #btns-menu button span {
+        display: none;
+    }
+
+    main {
+        margin-left: 0;
+        margin-right: 0;
+        padding: 0 10px 85px;
+        box-sizing: border-box;
+    }
+
+    #painelTopo {
+        align-items: stretch;
+    }
+    aside:hover {
+    width: calc(100% - 20px);
+    }
+    #containerUser {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    }
+
+    #caixaUsuario {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+    }
+
+    #caixaUsuario span {
+        display: none;
+    }
+
+    aside:hover {
+        width: calc(100% - 20px);
+    }
+    @media (max-width: 750px) and (hover: none) {
+    aside,
+    aside:hover {
+        width: calc(100% - 20px);
+    }
+
+    aside:not(:hover) #caixaUsuario,
+    aside:not(:hover) #btns-menu button {
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
+    }
+    }
+    #containerUser {
+    display: flex;
+    flex: 0 0 40px;
+    width: 40px;
+    min-width: 40px;
+}
+
+#caixaUsuario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#caixaUsuario span {
+    display: none;
+}
+}
+#btns-menu button,
+#caixaUsuario {
+    transition:
+        transform 0.15s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Animação ao pressionar */
+#btns-menu button:active,
+#caixaUsuario:active {
+    transform: scale(0.90);
+    background-color: #0795c9;
+    box-shadow: none;
 }
