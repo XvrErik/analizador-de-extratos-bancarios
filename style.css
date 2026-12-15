@@ -150,6 +150,8 @@ aside:not(:hover) #caixaUsuario span {
     max-width: 100%;
     min-width: 0;
     box-sizing: border-box;
+    padding-left: 20px;
+    padding-bottom: 20px;
 
 }
 
@@ -586,6 +588,7 @@ header > h1 > span#nomeUser{
         justify-content: space-between;
 
         padding: 8px;
+        position: fixed;
     }
 
     #btns-menu {
