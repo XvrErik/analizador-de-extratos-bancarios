@@ -6,8 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SkyBank</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/pesquisa.css">
 </head>
 <body>
+    <div id="containerPesquisa">
+        <div id="barraPesquisa">
+            <img src="icons/search.svg" alt="">
+
+            <input
+            type="text"
+            id="pesquisaExtrato"
+            placeholder="Pesquisar extratos..."
+        >
+
+            <button id="limparPesquisa" type="button">
+            <img src="icons/x.svg" alt="Limpar">
+            </button>
+        </div>
+    </div>
 
     <aside id="sidebar">
         <div id="btns-menu">
@@ -55,7 +71,7 @@
                 <span id="nomeUser">Usuário</span>!
             </h1>
         </header>
->
+
 
 <section id="painelTopo">
 
@@ -98,6 +114,86 @@
         <h2>Despesas</h2>
         <p>R$ 0,00</p>
     </div>
+
+</section>
+    <section id="relatorios">
+
+    <header class="tituloRelatorios">
+        <h2>Relatórios financeiros</h2>
+        <p>Acompanhe o desempenho das suas movimentações.</p>
+    </header>
+
+    <div id="cardsRelatorios">
+
+        <!-- LUCROS E PERDAS -->
+        <article class="cardRelatorio resultado-neutro" id="resultadoFinanceiro">
+
+            <div class="cabecalhoRelatorio">
+                <img src="icons/chart-no-axes-column-increasing.svg" alt="">
+                <span>Lucros e perdas</span>
+            </div>
+
+            <h3 id="valorResultado">R$ 0,00</h3>
+
+            <p id="statusResultado">Sem movimentações</p>
+
+        </article>
+
+        <!-- TOTAL DE TRANSAÇÕES -->
+        <article class="cardRelatorio" id="transacoesMensais">
+
+            <div class="cabecalhoRelatorio">
+                <img src="icons/arrow-left-right.svg" alt="">
+                <span>Transações mensais</span>
+            </div>
+
+            <div class="filtroMes">
+                <label for="filtroMes">Selecionar mês:</label>
+
+                <select id="filtroMes">
+                    <option value="01">Janeiro</option>
+                    <option value="02">Fevereiro</option>
+                    <option value="03">Março</option>
+                    <option value="04">Abril</option>
+                    <option value="05">Maio</option>
+                    <option value="06">Junho</option>
+                    <option value="07">Julho</option>
+                    <option value="08">Agosto</option>
+                    <option value="09">Setembro</option>
+                    <option value="10">Outubro</option>
+                    <option value="11">Novembro</option>
+                    <option value="12">Dezembro</option>
+                </select>
+            </div>
+
+            <h3 id="totalTransacoes">0</h3>
+            <p>Transações encontradas</p>
+
+        </article>
+
+    </div>
+
+    <!-- TOP 10 DESPESAS -->
+    <article id="cardTopDespesas">
+
+        <div class="topDespesasCabecalho">
+            <div>
+                <h2>Principais despesas</h2>
+                <p>Suas 10 maiores despesas do período.</p>
+            </div>
+
+            <span class="etiquetaTop10">TOP 10</span>
+        </div>
+
+        <ol id="listaDespesas">
+            <!-- As despesas serão inseridas pelo JavaScript. -->
+        </ol>
+
+        <p id="mensagemDespesas">
+            Nenhuma despesa disponível para exibição.
+        </p>
+
+    </article>
 
 </section>
     </main>
