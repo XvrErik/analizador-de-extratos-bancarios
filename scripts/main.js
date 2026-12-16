@@ -10,10 +10,14 @@ if (hora < 12) {
 } else {
     saudacao.textContent = "Boa noite,";
 }
-if (localStorage.getItem("nome") === null || localStorage.getItem("nome") === ""){
-    const nome = prompt("por favor informe seu primeiro nome: ")
-    localStorage.setItem("nome", nome)
-    user.innerHTML = localStorage.getItem("nome")
-}else{
-    user.innerHTML = localStorage.getItem("nome")
+let nome = ""
+while (localStorage.getItem("nome") === null || localStorage.getItem("nome") === "") {
+    nome = prompt("por favor informe seu primeiro nome: ")
+    if (nome === null) {
+        nome = prompt("por favor informe seu primeiro nome: ")
+    }else{
+        localStorage.setItem("nome", nome)
+        user.innerHTML = localStorage.getItem("nome")
+    }
+
 }
