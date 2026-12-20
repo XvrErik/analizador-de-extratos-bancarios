@@ -147,7 +147,7 @@ aside:not(:hover) #caixaUsuario span {
     box-shadow: 2px 2px 8px #00000081;
 
     width: 100%;
-    max-width: 100%;
+    max-width: 500px;
     min-width: 0;
     box-sizing: border-box;
     padding-left: 20px;
