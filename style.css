@@ -159,6 +159,41 @@ aside:not(:hover) #caixaUsuario span {
     font-size: 18px;
 }
 
+.cabecalhoSaldo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-right: 12px;
+}
+
+#atualizarSaldo,
+#adicionarMovimentacao,
+#adicionarReceita,
+#adicionarDespesa {
+    margin-top: 8px;
+    padding: 8px 12px;
+    color: white;
+    background-color: #0795c9;
+    border: 1px solid #ffffff55;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#atualizarSaldo:hover,
+#adicionarMovimentacao:hover,
+#adicionarReceita:hover {
+    background-color: #0157f6;
+}
+
+#adicionarDespesa {
+    background-color: #d93636;
+}
+
+#adicionarDespesa:hover {
+    background-color: #ad2525;
+}
+
 #valorSaldo {
     color: #0795c9;
     font-size: 30px;
@@ -645,6 +680,11 @@ header > h1 > span#nomeUser{
         display: none;
     }
 
+    /* Em telas pequenas, mantenha o ícone do perfil e esconda o texto. */
+    aside:hover #caixaUsuario span {
+        display: none;
+    }
+
     aside:hover {
         width: calc(100% - 20px);
     }
@@ -682,7 +722,7 @@ header > h1 > span#nomeUser{
 }
 
 #caixaUsuario span {
-    display: none;
+    display: flex;
 }
 }
 #btns-menu button,
@@ -693,10 +733,148 @@ header > h1 > span#nomeUser{
         box-shadow 0.2s ease;
 }
 
+#btns-menu button:hover,
+#caixaUsuario:hover {
+    transform: translateY(-2px);
+}
+
 /* Animação ao pressionar */
 #btns-menu button:active,
 #caixaUsuario:active {
-    transform: scale(0.90);
+    transform: translateY(0) scale(0.90);
     background-color: #0795c9;
     box-shadow: none;
+}
+
+/* O JavaScript pode exibir a sessão definindo display: flex. */
+#sessaoUsuario {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.fundoSessao {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.72);
+}
+
+.janelaUsuario {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    padding: 24px;
+    box-sizing: border-box;
+    color: white;
+    background-color: #071f4b;
+    border: 2px solid #0795c9;
+    border-radius: 12px;
+    box-shadow: 2px 4px 16px #00000080;
+}
+
+.cabecalhoUsuario {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #ffffff35;
+}
+
+.iconeUsuario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background-color: #0795c9;
+    border-radius: 50%;
+}
+
+.iconeUsuario img {
+    width: 26px;
+    height: 26px;
+}
+
+.cabecalhoUsuario h2,
+.cabecalhoUsuario p,
+.campoUsuario p {
+    margin: 0;
+}
+
+#fecharSessaoUsuario {
+    margin-left: auto;
+    padding: 5px 9px;
+    color: white;
+    background-color: #0795c9;
+    border: 1px solid #ffffff55;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#fecharSessaoUsuario:hover {
+    background-color: #0157f6;
+}
+
+.cabecalhoUsuario h2 {
+    font-size: 22px;
+}
+
+.cabecalhoUsuario p {
+    margin-top: 4px;
+    color: #c4d7e8;
+    font-size: 14px;
+}
+
+.conteudoUsuario {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.campoUsuario {
+    padding: 12px 14px;
+    background-color: #ffffff10;
+    border: 1px solid #ffffff25;
+    border-radius: 8px;
+}
+
+.campoUsuario label {
+    display: block;
+    margin-bottom: 5px;
+    color: #8edafa;
+    font-size: 13px;
+}
+
+.campoUsuario input {
+    width: 100%;
+    padding: 9px 10px;
+    box-sizing: border-box;
+    color: white;
+    background-color: #071f4b;
+    border: 1px solid #ffffff45;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.campoUsuario input::placeholder {
+    color: #b7c9da;
+    opacity: 1;
+}
+
+.campoUsuario input:focus {
+    outline: 2px solid #0795c9;
+    outline-offset: 1px;
+}
+
+@media (max-width: 420px) {
+    .janelaUsuario {
+        padding: 18px;
+    }
 }
