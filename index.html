@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
 </head>
 <body>
+    <script src="scripts/main.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
     <div id="containerPesquisa">
         <div id="barraPesquisa">
@@ -95,11 +96,11 @@
 
         <div class="cardInfo">
             <h2>Movimentações recentes</h2>
-            <button id="adicionarMovimentacao" type="button">Adicionar movimentação</button>
+            <button id="adicionarMovimentacao" type="button" aria-label="Adicionar movimentação" title="Adicionar movimentação">+</button>
             <p>Nenhuma movimentação</p>
         </div>
 
-        <div class="cardInfo">
+        <div class="cardInfo" id="contasCadastradas">
             <h2>Contas cadastradas</h2>
             <p>0 contas</p>
         </div>
@@ -113,14 +114,14 @@
         <img src="icons/trending-up.svg" alt="">
         <h2>Receitas</h2>
         <p>R$ 0,00</p>
-        <button id="adicionarReceita" type="button">Adicionar receita</button>
+        <button id="adicionarReceita" type="button" aria-label="Adicionar receita" title="Adicionar receita">+</button>
     </div>
 
     <div class="cardResumo" id="despesas">
         <img src="icons/trending-down.svg" alt="">
         <h2>Despesas</h2>
         <p>R$ 0,00</p>
-        <button id="adicionarDespesa" type="button">Adicionar despesa</button>
+        <button id="adicionarDespesa" type="button" aria-label="Adicionar despesa" title="Adicionar despesa">+</button>
     </div>
 
 </section>
@@ -231,11 +232,11 @@
                     <input id="saldoPerfil" type="text" inputmode="decimal" placeholder="Ex.: R$ 200,00">
                 </div>
             </div>
+            <button id="salvarPerfil" class="btn btn-success" type="button">Salvar</button>
         </section>
     </div>
     
 
-    <script src="scripts/main.js"></script>
     <script src="scripts/user.js"></script>
 </body>
 </html>
