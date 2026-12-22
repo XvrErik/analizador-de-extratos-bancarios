@@ -7,8 +7,11 @@
     <title>SkyBank</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/pesquisa.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
 </head>
 <body>
+    <script src="scripts/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
     <div id="containerPesquisa">
         <div id="barraPesquisa">
             <img src="icons/search.svg" alt="">
@@ -38,7 +41,7 @@
                 <span>Relatórios</span>
             </button>
 
-            <button id="f3">
+            <button id="carteira">
                 <img src="icons/wallet.svg" alt="">
                 <span>Contas</span>
             </button>
@@ -48,7 +51,7 @@
                 <span>Movimentações</span>
             </button>
 
-            <button id="f5">
+            <button id="conf">
                 <img src="icons/settings.svg" alt="">
                 <span>Configurações</span>
             </button>
@@ -76,7 +79,10 @@
 <section id="painelTopo">
 
     <section id="isaldo">
-    <h2>Seu saldo</h2>
+    <div class="cabecalhoSaldo">
+        <h2>Seu saldo</h2>
+        <button id="atualizarSaldo" type="button">Atualizar saldo</button>
+    </div>
 
     <p id="valorSaldo">R$ 200,00</p>
 
@@ -90,10 +96,11 @@
 
         <div class="cardInfo">
             <h2>Movimentações recentes</h2>
+            <button id="adicionarMovimentacao" type="button" aria-label="Adicionar movimentação" title="Adicionar movimentação">+</button>
             <p>Nenhuma movimentação</p>
         </div>
 
-        <div class="cardInfo">
+        <div class="cardInfo" id="contasCadastradas">
             <h2>Contas cadastradas</h2>
             <p>0 contas</p>
         </div>
@@ -107,12 +114,14 @@
         <img src="icons/trending-up.svg" alt="">
         <h2>Receitas</h2>
         <p>R$ 0,00</p>
+        <button id="adicionarReceita" type="button" aria-label="Adicionar receita" title="Adicionar receita">+</button>
     </div>
 
     <div class="cardResumo" id="despesas">
         <img src="icons/trending-down.svg" alt="">
         <h2>Despesas</h2>
         <p>R$ 0,00</p>
+        <button id="adicionarDespesa" type="button" aria-label="Adicionar despesa" title="Adicionar despesa">+</button>
     </div>
 
 </section>
@@ -197,6 +206,37 @@
 
 </section>
     </main>
-    <script src="scripts/main.js"></script>
+
+    <div id="sessaoUsuario">
+        <div class="fundoSessao" ></div>
+
+        <section class="janelaUsuario" role="dialog" aria-labelledby="tituloSessaoUsuario">
+            <header class="cabecalhoUsuario">
+                <div class="iconeUsuario">
+                    <img src="icons/user-round.svg" alt="">
+                </div>
+                <div>
+                    <h2 id="tituloSessaoUsuario">Meu perfil</h2>
+                    <p>Suas informações de usuário</p>
+                </div>
+                <button id="fecharSessaoUsuario" type="button" aria-label="Fechar janela">X</button>
+            </header>
+
+            <div class="conteudoUsuario">
+                <div class="campoUsuario">
+                    <label for="nomePerfil">Nome</label>
+                    <input id="nomePerfil" type="text" placeholder="Ex.: pixel">
+                </div>
+                <div class="campoUsuario">
+                    <label for="saldoPerfil">Saldo</label>
+                    <input id="saldoPerfil" type="text" inputmode="decimal" placeholder="Ex.: R$ 200,00">
+                </div>
+            </div>
+            <button id="salvarPerfil" class="btn btn-success" type="button">Salvar</button>
+        </section>
+    </div>
+    
+
+    <script src="scripts/user.js"></script>
 </body>
 </html>
