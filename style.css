@@ -336,6 +336,14 @@ header > h1 > span#nomeUser{
 }
 .cardResumo,
 .cardInfo,
+#isaldo,
+.cardRelatorio,
+#cardTopDespesas {
+    box-shadow: 2px 4px 12px #00000080;
+}
+
+.cardResumo,
+.cardInfo,
 #isaldo {
     transition: transform 0.2s ease;
 }
@@ -396,6 +404,11 @@ header > h1 > span#nomeUser{
     box-shadow: 2px 2px 8px #00000081;
 
     transition: transform 0.2s ease;
+}
+
+#transacoesMensais,
+#cardTopDespesas {
+    margin-right: 10px;
 }
 
 .cardRelatorio:hover,
@@ -617,6 +630,33 @@ header > h1 > span#nomeUser{
     color: #cbd5e1;
 }
 /* RESPONSIVIDADE */
+@media (max-width: 850px) {
+    #painelTopo {
+        flex-direction: column;
+    }
+
+    #isaldo {
+        width: calc(100% - 10px);
+        max-width: none;
+    }
+
+    #informacoes {
+        width: 100%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .cardInfo {
+        flex: none;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #contasCadastradas {
+        margin-right: 0;
+    }
+}
+
 @media (max-width: 750px) {
 
     #painelTopo {
