@@ -1,0 +1,18 @@
+SKYBANK — Classes Bootstrap para a lista de contas
+
+Container que agrupa as contas: class=“list-group”
+
+Classe de cada item/conta: class=“list-group-item”
+
+Para alinhar o nome da conta à esquerda e o botão à direita:
+class=“d-flex justify-content-between align-items-center”
+
+Exemplo de estrutura:
+
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+        <span>Nome do usuário</span>
+        <button type="button" class="btn btn-info btn-sm">Trocar</button>
+    </div>
+
+Observação: Ao criar os elementos pelo JavaScript, aplique essas mesmas
+classes para manter a aparência do Bootstrap no popup.

@@ -2,16 +2,32 @@ document.addEventListener("DOMContentLoaded", () => {
     const btn = document.querySelector("#salvarPerfil");
     const inpSaldo = document.querySelector("#saldoPerfil")
     const inpNome = document.querySelector("#nomePerfil")
+    const Contas = document.querySelector("#modalTrocarConta .list-group");
+    inpNome.value = localStorage.getItem("nome") || ""
 
-    inpNome.value = localStorage.getItem("nome" || "")
+    let usuarios = JSON.parse(localStorage.getItem("usuarios")) || []
+
+    for (let ind = 0; ind < usuarios.length; ind++){
+        const caixa = document.createElement("div")
+            const btnTrocar = document.createElement("button")
+            btnTrocar.classList.add("btn", "btn-info", "btn-sm", "btn-trocar");
+            btnTrocar.textContent = "Trocar";
+
+            caixa.classList.add(
+                "list-group-item",
+                "d-flex",
+                "justify-content-between",
+                "align-items-center"
+            );
+            caixa.textContent = `${usuarios[ind].nome} — ID: ${usuarios[ind].id}`;
+            caixa.appendChild(btnTrocar);
+            Contas.appendChild(caixa);
+    }
 
     btn.addEventListener("click", () => {
-        inpNome.value = localStorage.getItem("nome" || "")
         if (inpNome.value === "" || inpSaldo.value === ""){
             alert("informe as informaçoes pedidas")
         }else{
-            inpNome.value = localStorage.getItem("nome" || "")
-            let usuarios = []
             let resposta = 0
             let repetido = true
             resposta = Math.floor(Math.random() * 100) + 1
@@ -47,7 +63,24 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             usuarios.push({id: id, nome:inpNome.value, saldo: inpSaldo.value})
             localStorage.setItem("usuarios", JSON.stringify(usuarios));
-            alert(`o usuario "${inpNome.value}" foi adicionado!`)
+            alert(`o usuario "${inpNome.value}", com o id ${id} foi adicionado!`)
+            
+            const caixa = document.createElement("div")
+            const btnTrocar = document.createElement("button")
+            btnTrocar.classList.add("btn", "btn-info", "btn-sm", "btn-trocar");
+            btnTrocar.textContent = "Trocar";
+
+            caixa.classList.add(
+                "list-group-item",
+                "d-flex",
+                "justify-content-between",
+                "align-items-center"
+            );
+            caixa.textContent = `${inpNome.value} — ID: ${id}`;
+            caixa.appendChild(btnTrocar);
+            Contas.appendChild(caixa);
+
+
         }
 
     });
