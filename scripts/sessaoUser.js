@@ -3,11 +3,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const inpSaldo = document.querySelector("#saldoPerfil")
     const inpNome = document.querySelector("#nomePerfil")
 
+    inpNome.value = localStorage.getItem("nome" || "")
 
     btn.addEventListener("click", () => {
+        inpNome.value = localStorage.getItem("nome" || "")
         if (inpNome.value === "" || inpSaldo.value === ""){
             alert("informe as informaçoes pedidas")
         }else{
+            inpNome.value = localStorage.getItem("nome" || "")
             let usuarios = []
             let resposta = 0
             let repetido = true

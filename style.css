@@ -961,3 +961,139 @@ header > h1 > span#nomeUser{
         padding: 18px;
     }
 }
+/* Modal - Trocar de conta */
+#modalTrocarConta .modal-content {
+    background-color: #071f4b;
+    color: #fff;
+    border: 1px solid #0795c9;
+    border-radius: 12px;
+}
+
+/* Cabeçalho */
+#modalTrocarConta .modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Botão fechar */
+#modalTrocarConta .btn-close {
+    filter: invert(1);
+}
+
+/* Corpo */
+#modalTrocarConta .modal-body {
+    background-color: #071f4b;
+}
+
+/* Lista de contas */
+#modalTrocarConta .list-group-item {
+    background-color: #0b2b5c;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.2s;
+}
+
+/* Efeito ao passar o mouse */
+#modalTrocarConta .list-group-item:hover {
+    background-color: #0795c9;
+    color: #fff;
+}
+
+/* Rodapé */
+#modalTrocarConta .modal-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Fundo escuro atrás do modal */
+.modal-backdrop.show {
+    opacity: 0.8;
+}
+
+/* Corrigir cabeçalho do modal */
+#modalTrocarConta .modal-header {
+    background-color: #071f4b;
+    color: #fff;
+    border-bottom: 1px solid #0795c9;
+}
+
+/* Corrigir rodapé do modal */
+#modalTrocarConta .modal-footer {
+    background-color: #071f4b;
+    border-top: 1px solid #0795c9;
+}
+
+/* Botão fechar */
+#modalTrocarConta .btn-secondary {
+    background-color: #0795c9;
+    border-color: #0795c9;
+    color: #fff;
+}
+
+#modalTrocarConta .btn-secondary:hover {
+    background-color: #067ba8;
+    border-color: #067ba8;
+}
+/* Animação dos botões Trocar */
+#modalTrocarConta .btn-info {
+    transition: transform 0.15s ease, 
+                background-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Ao passar o mouse */
+#modalTrocarConta .btn-info:hover {
+    background-color: #067ba8;
+    border-color: #067ba8;
+    box-shadow: 0 0 10px rgba(7, 149, 201, 0.35);
+}
+
+/* Ao clicar */
+#modalTrocarConta .btn-info:active {
+    transform: scale(0.94);
+    box-shadow: none;
+}
+
+/* Animação do botão Fechar */
+#modalTrocarConta .btn-secondary {
+    transition: transform 0.15s ease;
+}
+
+#modalTrocarConta .btn-secondary:active {
+    transform: scale(0.94);
+}
+
+
+/* Tamanho fixo do popup */
+#modalTrocarConta .modal-dialog {
+    max-width: 500px;
+}
+
+/* Estrutura do modal */
+#modalTrocarConta .modal-content {
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Área de usuários com rolagem */
+#modalTrocarConta .modal-body {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+/* Cabeçalho e rodapé não rolam */
+#modalTrocarConta .modal-header,
+#modalTrocarConta .modal-footer {
+    flex-shrink: 0;
+}
+
+/* Ajuste para telas pequenas */
+@media (max-width: 576px) {
+    #modalTrocarConta .modal-dialog {
+        margin: 1rem;
+    }
+
+    #modalTrocarConta .modal-content {
+        height: 350px;
+    }
+}

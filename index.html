@@ -233,10 +233,109 @@
                 </div>
             </div>
             <button id="salvarPerfil" class="btn btn-success" type="button">Salvar</button>
+            <div class="d-grid gap-2 mt-3">
+                <button
+                id="trocar"
+                    type="button"
+                    class="btn btn-outline-info"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalTrocarConta">
+
+                    <i class="bi bi-arrow-repeat"></i>
+                    Trocar de conta
+                </button>
+                <script src="scripts/swtich.js"></script>
+            </div>
             <script src="scripts/sessaoUser.js"></script>
         </section>
     </div>
     
+
+<!-- Modal: Trocar de conta -->
+<div class="modal fade" id="modalTrocarConta" tabindex="-1" aria-labelledby="tituloTrocarConta" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloTrocarConta">
+                    Trocar de conta
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="list-group">
+
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>
+                            <i class="bi bi-person-circle me-2"></i>
+                            Usuário 1
+                        </span>
+                        <button type="button" class="btn btn-info btn-sm">
+                            Trocar
+                        </button>
+                    </div>
+
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>
+                            <i class="bi bi-person-circle me-2"></i>
+                            Usuário 2
+                        </span>
+                        <button type="button" class="btn btn-info btn-sm">
+                            Trocar
+                        </button>
+                    </div><div class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>
+                            <i class="bi bi-person-circle me-2"></i>
+                            Usuário 2
+                        </span>
+                        <button type="button" class="btn btn-info btn-sm">
+                            Trocar
+                        </button>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>
+                            <i class="bi bi-person-circle me-2"></i>
+                            Usuário 2
+                        </span>
+                        <button type="button" class="btn btn-info btn-sm">
+                            Trocar
+                        </button>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>
+                            <i class="bi bi-person-circle me-2"></i>
+                            Usuário 2
+                        </span>
+                        <button type="button" class="btn btn-info btn-sm">
+                            Trocar
+                        </button>
+                    </div>
+
+
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>
+                            <i class="bi bi-person-circle me-2"></i>
+                            Usuário 3
+                        </span>
+                        <button type="button" class="btn btn-info btn-sm">
+                            Trocar
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Fechar
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
 
     <script src="scripts/user.js"></script>
 </body>
