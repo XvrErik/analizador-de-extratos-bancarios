@@ -1,12 +1,23 @@
-const saldoOutput = document.querySelector("p#valorSaldo")
-const btn = document.querySelector("button#ocultarSaldo")
-let con = 2
-btn.addEventListener("click", () =>{
-    if (btn.className === "open"){
-        btn.className = "closed"
-        saldoOutput.innerHTML = "R$ ####,##"
-    }else{
-        btn.className = "open"
-        saldoOutput.innerHTML = "R$ 200,00"
+const saldoOutput = document.querySelector("#valorSaldo");
+const btn = document.querySelector("#ocultarSaldo");
+
+let saldoOculto = false;
+let saldoAtual = "";
+
+function atualizarSaldo(saldo) {
+    saldoAtual = saldo;
+
+    if (saldoOculto) {
+        saldoOutput.textContent = "R$ ####,##";
+    } else {
+        saldoOutput.textContent = `R$ ${saldoAtual}`;
     }
-})
+}
+
+btn.addEventListener("click", () => {
+    saldoOculto = !saldoOculto;
+
+    btn.className = saldoOculto ? "closed" : "open";
+
+    atualizarSaldo(saldoAtual);
+});

@@ -13,6 +13,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let nome = localStorage.getItem("nome")?.trim() ?? "";
 
+    if(localStorage.getItem("usuarios") != null){
+        localStorage.removeItem("nome")
+        return
+    }
     function solicitarNome() {
         const resposta = prompt("Por favor, informe seu primeiro nome:");
         nome = resposta?.trim() ?? "";

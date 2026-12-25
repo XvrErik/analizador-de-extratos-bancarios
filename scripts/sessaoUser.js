@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     for (let ind = 0; ind < usuarios.length; ind++){
         const caixa = document.createElement("div")
             const btnTrocar = document.createElement("button")
+            btnTrocar.dataset.id = usuarios[ind].id;
             btnTrocar.classList.add("btn", "btn-info", "btn-sm", "btn-trocar");
             btnTrocar.textContent = "Trocar";
 
@@ -23,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
             caixa.appendChild(btnTrocar);
             Contas.appendChild(caixa);
     }
+
 
     btn.addEventListener("click", () => {
         if (inpNome.value === "" || inpSaldo.value === ""){
@@ -61,12 +63,21 @@ document.addEventListener("DOMContentLoaded", () => {
                 id = resposta
                 
             }
-            usuarios.push({id: id, nome:inpNome.value, saldo: inpSaldo.value})
+            usuarios.push({
+                id: id,
+                nome:inpNome.value,
+                saldo: inpSaldo.value,
+                movimentacoes: [],
+                receitas: 0,
+                despesas:[],
+                transaçoesMensais: [],
+                })
             localStorage.setItem("usuarios", JSON.stringify(usuarios));
             alert(`o usuario "${inpNome.value}", com o id ${id} foi adicionado!`)
             
             const caixa = document.createElement("div")
             const btnTrocar = document.createElement("button")
+            btnTrocar.dataset.id = usuarios[ind].id;
             btnTrocar.classList.add("btn", "btn-info", "btn-sm", "btn-trocar");
             btnTrocar.textContent = "Trocar";
 
