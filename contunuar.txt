@@ -1,0 +1,89 @@
+LEMBRETE — SKYBANK: SALVAR USUÁRIOS E GERAR IDs ÚNICOS
+
+ONDE PARAMOS
+
+Estamos trabalhando no JavaScript do formulário de perfil do SkyBank. A
+ideia é salvar vários usuários no localStorage, cada um com: - id -
+nome - saldo
+
+O problema que estávamos resolvendo é como gerar um ID aleatório que
+ainda não exista na lista de usuários.
+
+CÓDIGO EM QUE ESTÁVAMOS TRABALHANDO
+
+Dentro do evento de clique do botão salvar, você estava tentando:
+
+1.  Gerar um número aleatório entre 1 e 100.
+2.  Percorrer o array de usuários para verificar se esse ID já existe.
+3.  Se o ID já existir, gerar outro número.
+4.  Repetir a verificação até encontrar um ID que não esteja sendo
+    usado.
+5.  Criar o novo usuário e salvar a lista atualizada no localStorage.
+
+A LÓGICA QUE DISCUTIMOS
+
+-   JSON.parse(localStorage.getItem(“usuarios”)) recupera os dados e
+    transforma o texto salvo em um array/objeto JavaScript.
+-   Se ainda não houver usuários salvos, precisamos começar com um array
+    vazio: JSON.parse(localStorage.getItem(“usuarios”)) || []
+-   JSON.stringify(usuarios) transforma o array em texto para salvar no
+    localStorage.
+-   O while pode repetir a geração de um ID enquanto ele já existir.
+-   O for pode percorrer a lista, mas é importante verificar o ID gerado
+    contra TODOS os usuários, não apenas contra o usuário da posição
+    atual.
+-   Depois de encontrar um ID livre, precisamos adicionar o novo objeto
+    à lista existente. Não devemos criar um array novo que apague os
+    usuários anteriores.
+
+POR QUE A PRIMEIRA TENTATIVA COM FOR + WHILE NÃO FUNCIONAVA
+
+A tentativa era:
+
+for (let i = 0; i < usuarios.length; i++) { id =
+Math.floor(Math.random() * 100) + 1;
+
+    while (usuarios[i].id === id) {
+        id = Math.floor(Math.random() * 100) + 1;
+    }
+
+}
+
+O problema: em cada volta do for, o ID era comparado apenas com
+usuarios[i]. Se o número repetisse o ID de outro usuário que o for já
+tinha verificado, a duplicidade poderia passar despercebida.
+
+TAMBÉM IDENTIFICAMOS ESTES DETALHES
+
+-   localStorage.getItem(“usuarios”) já retorna texto. Não use
+    JSON.stringify() para recuperar; use JSON.parse().
+-   Não declare usuarios novamente com let se já declarou essa variável.
+-   Ao salvar um novo usuário, preserve a lista anterior e acrescente o
+    novo objeto nela.
+-   A geração aleatória atual usa: Math.floor(Math.random() * 100) + 1
+
+PRÓXIMO PASSO
+
+Continuar a partir da lógica de verificação: 1. Recuperar a lista de
+usuários do localStorage (ou usar [] se estiver vazia). 2. Gerar um ID.
+3. Verificar se esse ID aparece em algum usuário da lista. 4. Enquanto
+aparecer, gerar outro e verificar novamente. 5. Quando encontrar um ID
+livre, criar o objeto do novo usuário. 6. Adicionar esse objeto à lista
+e salvar a lista atualizada.
+
+DICA QUE ESTÁVAMOS INVESTIGANDO
+
+Foi sugerido usar um método de array que verifica se pelo menos um
+elemento atende a uma condição. O método é .some().
+
+Exemplo conceitual: usuarios.some(usuario => usuario.id === id)
+
+Isso retorna true se algum usuário tiver aquele ID e false caso
+contrário.
+
+IMPORTANTE
+
+Ainda não terminamos nem validamos a solução final. Este arquivo é
+apenas um lembrete do raciocínio e do ponto em que paramos. A ideia era
+você montar a solução aos poucos, entendendo cada parte, sem receber
+tudo pronto de uma vez.
