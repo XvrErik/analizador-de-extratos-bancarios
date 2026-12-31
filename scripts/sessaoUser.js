@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 transaçoesMensais: [],
                 })
             localStorage.setItem("usuarios", JSON.stringify(usuarios));
-            alert(`o usuario "${inpNome.value}", com o id ${id} foi adicionado!`)
+            alert(`Usuário "${inpNome.value}" adicionado com sucesso!\n\nAtualize a página para garantir que todas as informações sejam carregadas corretamente.`);
             
             const caixa = document.createElement("div")
             const btnTrocar = document.createElement("button")
