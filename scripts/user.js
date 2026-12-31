@@ -8,24 +8,28 @@ const btnAtualizar = document.querySelector("button#atualizarSaldo");
 
 btnUser.addEventListener("click", () => {
     janelaUser.style.display = "flex";
+<<<<<<< HEAD
+=======
 
     if (localStorage.getItem("nome") === null) {
         localStorage.setItem("nome", inputNome.value);
     }
+>>>>>>> refs/remotes/origin/backend
 });
 
 btnFechar.addEventListener("click", () => {
     janelaUser.style.display = "none";
 });
 
-const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-const idAtual = Number(localStorage.getItem("contaAtual"));
-const usuario = usuarios.find(user => user.id === idAtual);
-
 btnAtualizar.addEventListener("click", () => {
     const novoSaldo = prompt("Novo saldo:");
 
     if (novoSaldo === null || novoSaldo.trim() === "") return;
+
+    const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+    const idAtual = Number(localStorage.getItem("contaAtual"));
+
+    const usuario = usuarios.find(user => user.id === idAtual);
 
     if (!usuario) {
         alert("Nenhuma conta selecionada!");
