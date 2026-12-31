@@ -8,6 +8,13 @@ const btnAtualizar = document.querySelector("button#atualizarSaldo");
 
 btnUser.addEventListener("click", () => {
     janelaUser.style.display = "flex";
+<<<<<<< HEAD
+=======
+
+    if (localStorage.getItem("nome") === null) {
+        localStorage.setItem("nome", inputNome.value);
+    }
+>>>>>>> refs/remotes/origin/backend
 });
 
 btnFechar.addEventListener("click", () => {
