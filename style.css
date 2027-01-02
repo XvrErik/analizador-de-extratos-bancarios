@@ -1144,7 +1144,7 @@ header > h1 > span#nomeUser{
 /* Movimentação negativa */
 .movimentacao-negativa {
     background-color: #5c1720 !important;
-    color: #ff6b6b !important;
+    color: white !important;
     border: 1px solid #dc3545 !important;
 }
 
@@ -1155,4 +1155,9 @@ header > h1 > span#nomeUser{
 /* Movimentação positiva */
 .movimentacao-positiva .valor-movimentacao {
     color: #198754; /* Verde do Bootstrap btn-success */
+}
+
+.movimentacao-negativa:hover .valor-movimentacao,
+.movimentacao-positiva:hover .valor-movimentacao {
+    text-decoration: underline;
 }
