@@ -84,7 +84,7 @@
         <button id="atualizarSaldo" type="button">Atualizar saldo</button>
     </div>
 
-    <p id="valorSaldo">R$ 200,00</p>
+    <p id="valorSaldo">Cadastre suas informações para visualizar o saldo.</p>
 
     <button id="ocultarSaldo">
         <img src="icons/eye.svg" alt="">
@@ -298,7 +298,7 @@
 
             <div class="modal-header">
                 <h5 class="modal-title" id="tituloMovimentacoes">
-                    Histórico de movimentações
+                    Histórico de movimentações 
                 </h5>
 
                 <button type="button" class="btn-close"
@@ -325,7 +325,16 @@
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="btn btn-info text-white"
+                <button
+                    type="button"
+                    class="btn btn-success"
+                    id="adicionarMovimentacaoHistorico">
+                    + Adicionar movimentação
+                </button>
+            
+                <button
+                    type="button"
+                    class="btn btn-info text-white"
                     data-bs-dismiss="modal">
                     Fechar
                 </button>
@@ -335,6 +344,6 @@
     </div>
 </div>
 
-<script src="scripts/cardMovimentacoes.js"></script>
+<script src="scripts/movimentacoes.js"></script>
 </body>
 </html>

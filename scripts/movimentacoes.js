@@ -4,7 +4,49 @@ const btnHistorico = document.querySelector("#f4")
 const modalHistorico = new bootstrap.Modal(
     document.querySelector("#modalMovimentacoes")
 )
+function carregarHistorico() {
 
+    const movimentacoes = JSON.parse(localStorage.getItem("usuarios")) || []
+    const userAtual = Number(localStorage.getItem("contaAtual"))
+
+    const usuario = movimentacoes.find(user => user.id === userAtual)
+
+    const historico = document.querySelector("#historicoMovimentacoes")
+
+    historico.innerHTML = ""
+
+    if (!usuario) return
+
+    const recentes = usuario.movimentacoes.slice().reverse()
+
+    recentes.forEach(movimentacao => {
+        const item = document.createElement("div")
+        const valor = document.createElement("span")
+
+        item.classList.add(
+            "list-group-item",
+            "d-flex",
+            "justify-content-between",
+            "align-items-center",
+            "mb-2",
+            "rounded"
+        )
+
+        valor.classList.add("valor-movimentacao")
+        valor.innerText = `R$ ${movimentacao.valor.toFixed(2)}`
+
+        item.innerText = movimentacao.nome
+        item.appendChild(valor)
+
+        if (movimentacao.valor < 0) {
+            item.classList.add("movimentacao-negativa")
+        } else {
+            item.classList.add("movimentacao-positiva")
+        }
+
+        historico.appendChild(item)
+    })
+}
 function carregarMovimentacoes() {
     output.innerHTML = ""
 
@@ -25,10 +67,8 @@ function carregarMovimentacoes() {
         output.appendChild(novaMovimentacao)
     }
 }
+function adicionarMovimentacao() {
 
-btnAdd.addEventListener("click", () => {
-
-    // 1. Receber o nome
     const nomeMovimentacao = prompt("Nome da movimentação:")
 
     if (nomeMovimentacao === null) return
@@ -38,7 +78,6 @@ btnAdd.addEventListener("click", () => {
         return
     }
 
-    // 2. Receber o valor
     const valorDigitado = prompt("Valor da movimentação (use - ou +):")
 
     if (valorDigitado === null) return
@@ -55,11 +94,9 @@ btnAdd.addEventListener("click", () => {
         return
     }
 
-    // 3. Recuperar os usuários
     const usuarioSessao = Number(localStorage.getItem("contaAtual"))
     const usuarios = JSON.parse(localStorage.getItem("usuarios")) || []
 
-    // 4. Encontrar a conta atual
     const usuario = usuarios.find(user => user.id === usuarioSessao)
 
     if (!usuario) {
@@ -67,28 +104,18 @@ btnAdd.addEventListener("click", () => {
         return
     }
 
-    // 5. Adicionar movimentação
     usuario.movimentacoes.push({
         nome: nomeMovimentacao.trim(),
         valor: valorMovimentacao
     })
 
-    // 6. Salvar no localStorage
     localStorage.setItem("usuarios", JSON.stringify(usuarios))
 
     alert("Movimentação adicionada com sucesso!")
+
     carregarMovimentacoes()
-
-    /*for(let ind = 0; ind < usuario.movimentacoes.length; ind++){
-        const novaMovimentacao = document.createElement("li")
-        novaMovimentacao.innerText = `${usuario.movimentacoes[ind].nome} - R$ ${usuario.movimentacoes[ind].valor}`
-        output.appendChild(novaMovimentacao)
-        console.log(novaMovimentacao)
-    }*/
-
-})
-carregarMovimentacoes()
-
+    carregarHistorico()
+}
 
 btnHistorico.addEventListener("click", () => {
     modalHistorico.show()
@@ -136,3 +163,8 @@ btnHistorico.addEventListener("click", () => {
     })
 
 })
+btnAdd.addEventListener("click", adicionarMovimentacao)
+
+const btnAddHistorico = document.querySelector("#adicionarMovimentacaoHistorico")
+
+btnAddHistorico.addEventListener("click", adicionarMovimentacao)
