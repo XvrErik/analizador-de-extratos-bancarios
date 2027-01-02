@@ -1,6 +1,9 @@
-
 const btnAdd = document.querySelector("button#adicionarMovimentacao")
 const output = document.querySelector("#listaMovimentacoes")
+const btnHistorico = document.querySelector("#f4")
+const modalHistorico = new bootstrap.Modal(
+    document.querySelector("#modalMovimentacoes")
+)
 
 function carregarMovimentacoes() {
     output.innerHTML = ""
@@ -85,3 +88,8 @@ btnAdd.addEventListener("click", () => {
 
 })
 carregarMovimentacoes()
+
+
+btnHistorico.addEventListener("click", () => {
+    modalHistorico.show()
+})
