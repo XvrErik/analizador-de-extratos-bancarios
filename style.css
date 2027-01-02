@@ -1097,3 +1097,67 @@ header > h1 > span#nomeUser{
         height: 350px;
     }
 }
+#modalMovimentacoes {
+    display: none;
+}
+
+
+/* Modal de movimentações */
+#modalMovimentacoes .modal-content {
+    background-color: #071f4b;
+    color: white;
+    border: 1px solid #0795c9;
+    border-radius: 12px;
+}
+
+#modalMovimentacoes .modal-header {
+    border-bottom: 1px solid #0795c9;
+}
+
+#modalMovimentacoes .modal-footer {
+    border-top: 1px solid #0795c9;
+}
+
+#modalMovimentacoes .btn-close {
+    filter: invert(1);
+}
+
+#modalMovimentacoes .modal-body {
+    color: white;
+}
+
+#modalMovimentacoes .list-group-item {
+    background-color: #102e5c;
+    color: white;
+    border: 1px solid #183d70;
+}
+
+#modalMovimentacoes .btn-info {
+    background-color: #0795c9;
+    border-color: #0795c9;
+}
+
+#modalMovimentacoes .btn-info:hover {
+    background-color: #0157f6;
+    border-color: #0157f6;
+}
+/* Movimentação negativa */
+.movimentacao-negativa {
+    background-color: #5c1720 !important;
+    color: white !important;
+    border: 1px solid #dc3545 !important;
+}
+
+.movimentacao-negativa .valor-movimentacao {
+    color: #ff6b6b;
+}
+
+/* Movimentação positiva */
+.movimentacao-positiva .valor-movimentacao {
+    color: #198754; /* Verde do Bootstrap btn-success */
+}
+
+.movimentacao-negativa:hover .valor-movimentacao,
+.movimentacao-positiva:hover .valor-movimentacao {
+    text-decoration: underline;
+}
